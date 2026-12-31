@@ -21,18 +21,7 @@ export default class App extends Component {
     deleteItem = (id) => {
 
         this.setState(({todoData}) => {
-            const idx = todoData.findIndex((el) => el.id === id);
-            todoData.splice(idx, 1);
-
-
-            const newArray = [
-                ...todoData.slice(0, idx),
-                ...todoData.slice(idx + 1)
-            ];
-
-            return {
-                todoData: newArray
-            };
+            return { todoData: todoData.filter(item => item.id !== id) };
         });
 
     };
